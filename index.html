@@ -124,8 +124,7 @@
         </button>
 
         <p id="statusMsg" class="hidden text-sm text-emerald-300 pt-1">
-          Details submitted. Once you add your endpoint URL in <code>ENDPOINT_URL</code>, entries are sent straight to your collection destination.
-        </p>
+Thank you. Your details have been submitted successfully.        </p>
       </form>
     </section>
   </main>
@@ -161,20 +160,23 @@
       datasetEl.textContent = JSON.stringify(data, null, 2);
 
       const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx2WeAXwW6wkApQZ26McbT0dvEawnutcjenmnmgoMPoukctjCzoVHBVkv8wMh0Ff9ggXw/exec"; // Paste your form endpoint or webhook URL here
-      if (ENDPOINT_URL) {
-        try {
-          await fetch(ENDPOINT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(entry)
-          });
-        } catch (err) {
-          console.error(err);
-        }
-      }
+      statusMsg.textContent = "Sending...";
+statusMsg.classList.remove('hidden');
 
-      statusMsg.classList.remove('hidden');
-      form.reset();
+try {
+  const response = await fetch(ENDPOINT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(entry)
+  });
+  const result = await response.json();
+  if (!result.ok) throw new Error(result.error || "Submission failed");
+  statusMsg.textContent = "Thank you. Your details have been submitted successfully.";
+  form.reset();
+} catch (err) {
+  console.error(err);
+  statusMsg.textContent = "Sorry, your details could not be submitted. Please try again.";
+}
     });
   </script>
 </body>
