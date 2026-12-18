@@ -160,7 +160,7 @@
       data.records.push(entry);
       datasetEl.textContent = JSON.stringify(data, null, 2);
 
-      const ENDPOINT_URL = ""; // Paste your form endpoint or webhook URL here
+      const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx2WeAXwW6wkApQZ26McbT0dvEawnutcjenmnmgoMPoukctjCzoVHBVkv8wMh0Ff9ggXw/exec"; // Paste your form endpoint or webhook URL here
       if (ENDPOINT_URL) {
         try {
           await fetch(ENDPOINT_URL, {
