@@ -164,13 +164,12 @@ Thank you. Your details have been submitted successfully.        </p>
 statusMsg.classList.remove('hidden');
 
 try {
-  const response = await fetch(ENDPOINT_URL, {
+  await fetch(ENDPOINT_URL, {
     method: "POST",
+    mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(entry)
   });
-  const result = await response.json();
-  if (!result.ok) throw new Error(result.error || "Submission failed");
   statusMsg.textContent = "Thank you. Your details have been submitted successfully.";
   form.reset();
 } catch (err) {
