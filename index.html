@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiM Hive | Agentic AI &amp; Claude Systems</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            hive: {
+              dark: '#060D1A',
+              panel: '#0B162C',
+              cyan: '#00B4E6',
+              amber: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-hive-dark text-slate-100 font-sans antialiased">
+
+  <!-- Minimal Header -->
+  <header class="border-b border-white/10 bg-hive-dark/90 backdrop-blur">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-xl tracking-tight text-hive-cyan">
+        AiM <span class="text-hive-amber">Hive</span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <a href="#audit" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-hive-amber border border-hive-amber/40 hover:bg-hive-amber/10 transition">
+          $99 AI Audit
+        </a>
+        <a href="#intake" class="px-4 py-2 rounded-lg text-sm font-bold bg-hive-cyan text-hive-dark hover:brightness-110 transition">
+          Free Demo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <!-- Central Tagline & Dual CTAs on Front Screen -->
+    <section class="text-center mb-12">
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        Turn Manual Growth Tasks Into <span class="text-hive-cyan">Agentic AI</span> &amp; <span class="text-hive-amber">Claude</span> Systems
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto mb-8">
+        Slow replies, scattered follow-ups, and manual handoffs cost deals. Share your details to reserve a Free Demo Session or request the $99 AI Audit &amp; Blueprint.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md mx-auto">
+        <a href="#intake" class="px-6 py-3.5 rounded-xl font-bold bg-hive-cyan text-hive-dark hover:brightness-110 transition text-center">
+          Book Free Demo Session
+        </a>
+        <a href="#audit" class="px-5 py-3.5 rounded-xl font-semibold bg-hive-panel text-hive-amber border border-hive-amber/40 hover:bg-hive-amber/10 transition text-center">
+          $99 AI Audit &amp; Blueprint
+        </a>
+      </div>
+    </section>
+
+    <!-- LinkedIn Community Information Intake -->
+    <section id="intake" class="p-6 sm:p-8 rounded-2xl bg-hive-panel border border-white/15">
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">Share Your Details</h2>
+      <p class="text-sm text-slate-400 mb-6">
+        For our LinkedIn community—leave your info below and we will reach out with next steps for your Free Demo Session or $99 AI Audit &amp; Blueprint.
+      </p>
+
+      <form id="linkedinIntakeForm" class="space-y-4">
+        <div>
+          <label for="name" class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+          <input id="name" name="name" type="text" required placeholder="Your name"
+            class="w-full px-4 py-3 rounded-xl bg-hive-dark border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-hive-cyan" />
+        </div>
+
+        <div>
+          <label for="email" class="block text-xs font-semibold text-slate-300 mb-1">Work Email *</label>
+          <input id="email" name="email" type="email" required placeholder="you@company.com"
+            class="w-full px-4 py-3 rounded-xl bg-hive-dark border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-hive-cyan" />
+        </div>
+
+        <div>
+          <label for="business" class="block text-xs font-semibold text-slate-300 mb-1">Business Name or Website</label>
+          <input id="business" name="business" type="text" placeholder="Company name or website"
+            class="w-full px-4 py-3 rounded-xl bg-hive-dark border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-hive-cyan" />
+        </div>
+
+        <div>
+          <label for="linkedinUrl" class="block text-xs font-semibold text-slate-300 mb-1">LinkedIn Profile or Company Page</label>
+          <input id="linkedinUrl" name="linkedin_url" type="text" placeholder="linkedin.com/in/your-profile"
+            class="w-full px-4 py-3 rounded-xl bg-hive-dark border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-hive-cyan" />
+        </div>
+
+        <div>
+          <label for="market" class="block text-xs font-semibold text-slate-300 mb-1">Primary Market / Region</label>
+          <select id="market" name="market"
+            class="w-full px-4 py-3 rounded-xl bg-hive-dark border border-white/15 text-white focus:outline-none focus:border-hive-cyan">
+            <option value="United States">United States</option>
+            <option value="Other / Global">Other / Global</option>
+          </select>
+        </div>
+
+        <div id="audit">
+          <label for="interest" class="block text-xs font-semibold text-slate-300 mb-1">Preferred Starting Step</label>
+          <select id="interest" name="interest"
+            class="w-full px-4 py-3 rounded-xl bg-hive-dark border border-white/15 text-white focus:outline-none focus:border-hive-cyan">
+            <option value="Free Demo Session">Free Demo Session</option>
+            <option value="$99 AI Audit &amp; Blueprint">$99 AI Audit &amp; Blueprint</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 px-6 rounded-xl font-bold bg-hive-cyan text-hive-dark hover:brightness-110 transition">
+          Submit Details
+        </button>
+
+        <p id="statusMsg" class="hidden text-sm text-emerald-300 pt-1">
+          Details submitted. Once you add your endpoint URL in <code>ENDPOINT_URL</code>, entries are sent straight to your collection destination.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="py-6 px-4 border-t border-white/10 text-center text-xs text-slate-400">
+    AiM Hive &bull; Agentic AI &amp; Claude Systems
+  </footer>
+
+  <!-- Simplistic Data Set for LinkedIn Community Submissions -->
+  <script id="aim-hive-dataset" type="application/json">
+    {
+      "brand": "AiM Hive",
+      "tagline": "Turn Manual Growth Tasks Into Agentic AI & Claude Systems",
+      "schema": ["name", "email", "business", "linkedin_url", "market", "interest", "submitted_at"],
+      "records": []
+    }
+  </script>
+
+  <script>
+    const form = document.getElementById('linkedinIntakeForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const datasetEl = document.getElementById('aim-hive-dataset');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const entry = {
+        ...Object.fromEntries(new FormData(form).entries()),
+        submitted_at: new Date().toISOString()
+      };
+
+      const data = JSON.parse(datasetEl.textContent);
+      data.records.push(entry);
+      datasetEl.textContent = JSON.stringify(data, null, 2);
+
+      const ENDPOINT_URL = ""; // Paste your form endpoint or webhook URL here
+      if (ENDPOINT_URL) {
+        try {
+          await fetch(ENDPOINT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(entry)
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      statusMsg.classList.remove('hidden');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
